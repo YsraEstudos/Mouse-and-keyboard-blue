@@ -76,10 +76,10 @@ jobs:
 
       - name: Executar testes unitários principais
         if: github.event_name != 'workflow_dispatch' || inputs.run_unit_tests == true
-        run: gradle :app:testDebugUnitTest --tests com.example.ControleBtCoreTest --no-daemon --stacktrace
+        run: gradle :app:testDebugUnitTest --tests com.example.ControleBtCoreTest --no-daemon --no-configuration-cache --stacktrace
 
       - name: Compilar APK Debug (:app:assembleDebug)
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleDebug --no-daemon --no-configuration-cache --stacktrace
 
       - name: Verificar APK gerado e preparar arquivo para download
         id: verify_apk
